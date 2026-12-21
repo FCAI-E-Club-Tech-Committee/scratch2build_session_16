@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36672172/README.md)
+[README.md](https://github.com/user-attachments/files/36672854/README.md)
 # Scratch2Build — Week 8 Full-Stack Integration Freeze & Optimistic UI Lab
 
 ## What is this?
@@ -26,14 +26,14 @@ In the Session 16 offline "Build" workshop (Tuesday · 90 minutes · FCAI-CU Cam
 ├── package.json
 ├── .github/
 │   └── pull_request_template.md
-├── Code Examples/
+├── code-examples/
 │   ├── server.js
 │   ├── data/
 │   │   └── activities.json
 │   └── client/
 │       ├── index.html
 │       └── app.js
-├── Block 1/
+├── block-1/
 │   ├── server/
 │   │   └── server.js
 │   ├── data/
@@ -42,22 +42,22 @@ In the Session 16 offline "Build" workshop (Tuesday · 90 minutes · FCAI-CU Cam
 │       ├── index.html
 │       ├── styles.css
 │       └── portal-crud.js
-├── Block 2/
+├── block-2/
 │   ├── client/
 │   │   ├── index.html
 │   │   └── optimistic-delete.js
 │   └── docs/
 │       └── postman_collection.json
-└── Capstone Extension/
+└── capstone-extension/
     └── api-service-template.js
 ```
 
 | Folder | What is inside | When |
 | --- | --- | --- |
-| [`Code Examples/`](Code%20Examples/) | Watch-only live demo: a pre-built Express CRUD API with `cors()` and a working portal UI | 00:00 – 00:25 |
-| [`Block 1/`](Block%201/) | Core hands-on lab (Integration Freeze): full CRUD between port 3000 and port 5000 | 00:25 – 01:00 |
-| [`Block 2/`](Block%202/) | Extension challenge (optimistic UI delete) and the Postman collection | 01:00 – 01:20 |
-| [`Capstone Extension/`](Capstone%20Extension/) | Squad capstone integration: a modular API service wrapper for `squad-[name]-capstone` | 01:00 – 01:20 |
+| [`code-examples/`](code-examples/) | Watch-only live demo: a pre-built Express CRUD API with `cors()` and a working portal UI | 00:00 – 00:25 |
+| [`block-1/`](block-1/) | Core hands-on lab (Integration Freeze): full CRUD between port 3000 and port 5000 | 00:25 – 01:00 |
+| [`block-2/`](block-2/) | Extension challenge (optimistic UI delete) and the Postman collection | 01:00 – 01:20 |
+| [`capstone-extension/`](capstone-extension/) | Squad capstone integration: a modular API service wrapper for `squad-[name]-capstone` | 01:00 – 01:20 |
 
 ## How to submit your work
 
@@ -87,12 +87,12 @@ Replace `yourname` with your own name, using lowercase letters and hyphens if ne
 
 ### 4. Complete the blocks
 
-Follow the README inside [`Block 1/`](Block%201/), then the one inside [`Block 2/`](Block%202/).
+Complete the work in [`block-1/`](block-1/), then in [`block-2/`](block-2/).
 
 ### 5. Commit and push your changes
 
 ```bash
-git add "Block 1" "Block 2"
+git add block-1 block-2
 git commit -m "<your descriptive commit message>"
 git push -u origin feature/yourname-fullstack-crud
 ```
@@ -114,7 +114,7 @@ If a reviewer requests changes, update your code and push to the same branch. Yo
 
 ## Extra challenge (if you finish early)
 
-Start [`Block 2/`](Block%202/): implement the optimistic UI delete (snapshot before removal, instant DOM update, and a rollback with an error toast if the server fails).
+Start [`block-2/`](block-2/): implement the optimistic UI delete (snapshot before removal, instant DOM update, and a rollback with an error toast if the server fails).
 
 ## Getting help
 
