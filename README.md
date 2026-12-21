@@ -27,7 +27,6 @@ In the Session 16 offline "Build" workshop (Tuesday · 90 minutes · FCAI-CU Cam
 ├── .github/
 │   └── pull_request_template.md
 ├── Code Examples/
-│   ├── README.md
 │   ├── server.js
 │   ├── data/
 │   │   └── activities.json
@@ -35,7 +34,6 @@ In the Session 16 offline "Build" workshop (Tuesday · 90 minutes · FCAI-CU Cam
 │       ├── index.html
 │       └── app.js
 ├── Block 1/
-│   ├── README.md
 │   ├── server/
 │   │   └── server.js
 │   ├── data/
@@ -45,14 +43,12 @@ In the Session 16 offline "Build" workshop (Tuesday · 90 minutes · FCAI-CU Cam
 │       ├── styles.css
 │       └── portal-crud.js
 ├── Block 2/
-│   ├── README.md
 │   ├── client/
 │   │   ├── index.html
 │   │   └── optimistic-delete.js
 │   └── docs/
 │       └── postman_collection.json
 └── Capstone Extension/
-    ├── README.md
     └── api-service-template.js
 ```
 
