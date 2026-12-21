@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "title": "Build Express REST API",
+    "status": "completed"
+  },
+  {
+    "id": 2,
+    "title": "Fix CORS Header for Port 3000",
+    "status": "open"
+  }
+]

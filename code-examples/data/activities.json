@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "title": "FCAI Competitive Programming Bootcamp",
+    "status": "completed"
+  },
+  {
+    "id": 2,
+    "title": "UI/UX Design Systems Clinic",
+    "status": "completed"
+  },
+  {
+    "id": 3,
+    "title": "Postman Integration Test",
+    "status": "open"
+  }
+]

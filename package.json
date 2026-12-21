@@ -1,0 +1,16 @@
+{
+  "name": "scratch2build_session_16",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "demo:server": "node code-examples/server.js",
+    "demo:client": "npx serve code-examples/client -l 3000",
+    "block1:server": "node block-1/server/server.js",
+    "block1:client": "npx serve block-1/client -l 3000",
+    "block2:client": "npx serve block-2/client -l 3000"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

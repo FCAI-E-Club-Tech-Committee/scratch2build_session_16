@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scratch2Build S16 — Block 1 Core Lab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>FCAI Activity Portal — Block 1 Lab</h1>
+      <p>
+        Integration Freeze: Wire full CRUD operations between Port 3000 and Port
+        5000
+      </p>
+    </header>
+
+    <section class="card">
+      <form id="activity-form">
+        <input
+          type="text"
+          id="activity-title"
+          placeholder="New activity title..."
+          required
+        />
+        <button type="submit">Add Activity</button>
+      </form>
+    </section>
+
+    <div id="status-bar" class="status-bar">Status: Initializing...</div>
+    <section id="activities-list" class="list"></section>
+
+    <script type="module">
+      import {
+        loadActivities,
+        addActivity,
+        toggleActivityStatus,
+        removeActivity,
+      } from "./portal-crud.js";
+
+      const statusBar = document.getElementById("status-bar");
+      const listEl = document.getElementById("activities-list");
+      const formEl = document.getElementById("activity-form");
+      const titleInput = document.getElementById("activity-title");
+
+      function setStatus(msg) {
+        statusBar.textContent = `Status: ${msg}`;
+      }
+
+      function render(items = []) {
+        listEl.innerHTML = items
+          .map(
+            (item) => `
+          <div class="activity-row">
+            <span class="${item.status === "completed" ? "completed" : ""}">
+              #${item.id} — ${item.title} (${item.status})
+            </span>
+            <div class="actions">
+              <button class="secondary" data-action="toggle" data-id="${item.id}" data-status="${item.status}">
+                ${item.status === "open" ? "Complete" : "Reopen"}
+              </button>
+              <button class="danger" data-action="delete" data-id="${item.id}">Delete</button>
+            </div>
+          </div>`,
+          )
+          .join("");
+      }
+
+      async function refresh() {
+        try {
+          const items = await loadActivities();
+          render(items);
+          setStatus(`Loaded ${items.length} activities.`);
+        } catch (err) {
+          setStatus(`Error: ${err.message}`);
+        }
+      }
+
+      formEl.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          await addActivity(titleInput.value.trim());
+          titleInput.value = "";
+          await refresh();
+        } catch (err) {
+          setStatus(`POST Error: ${err.message}`);
+        }
+      });
+
+      listEl.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        const id = Number(btn.dataset.id);
+        try {
+          if (btn.dataset.action === "toggle") {
+            await toggleActivityStatus(id, btn.dataset.status);
+          } else if (btn.dataset.action === "delete") {
+            await removeActivity(id);
+          }
+          await refresh();
+        } catch (err) {
+          setStatus(`Action Error: ${err.message}`);
+        }
+      });
+
+      refresh();
+    </script>
+  </body>
+</html>
