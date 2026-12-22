@@ -8,6 +8,9 @@
  * 4. Check `if (!res.ok)` and throw an error so `catch` runs.
  * 5. Inside `catch`, restore the UI using `renderFn(snapshot)` and call `showToast(...)`.
  */
+
+
+
 export async function deleteOptimistic(id, state, renderFn, showToast) {
   // TODO 1: Snapshot prior state before mutating
   // const snapshot = ...
