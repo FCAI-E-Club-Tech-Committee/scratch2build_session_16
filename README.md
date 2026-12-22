@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36672854/README.md)
 # Scratch2Build — Week 8 Full-Stack Integration Freeze & Optimistic UI Lab
 
 ## What is this?
