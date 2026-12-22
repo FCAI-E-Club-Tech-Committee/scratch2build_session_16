@@ -8,6 +8,12 @@ const DATA_URL = new URL("../data/activities.json", import.meta.url);
 
 // TODO 1 (Block 1): Configure cors() to allow origin "http://localhost:3000"
 // app.use(cors({ origin: "http://localhost:3000" }));
+app.use(cors({
+  origin: ["http://localhost:3000", "http://127.0.0.1:3000"],
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type"]
+}));
+
 
 app.use(express.json());
 
@@ -40,12 +46,32 @@ app.post("/api/activities", async (req, res) => {
 
 // TODO 2 (Block 1): Implement PUT /api/activities/:id to update status
 app.put("/api/activities/:id", async (req, res) => {
-  res.status(501).json({ error: "PUT not implemented yet" });
+  const { id } = req.params;
+  const { status } = req.body || {};
+  if (!status || !["open", "in-progress", "completed"].includes(status)) {
+    return res.status(400).json({ error: "Field 'status' is required and must be one of: open, in-progress, completed" });
+  }
+  const activities = await loadActivities();
+  const activityIndex = activities.findIndex((a) => a.id === parseInt(id));
+  if (activityIndex === -1) {
+    return res.status(404).json({ error: "Activity not found" });
+  }
+  activities[activityIndex].status = status;
+  await saveActivities(activities);
+  res.status(200).json(activities[activityIndex]);
 });
 
 // TODO 3 (Block 1): Implement DELETE /api/activities/:id to remove item
 app.delete("/api/activities/:id", async (req, res) => {
-  res.status(501).json({ error: "DELETE not implemented yet" });
+  const { id } = req.params;
+  const activities = await loadActivities();
+  const activityIndex = activities.findIndex((a) => a.id === parseInt(id));
+  if (activityIndex === -1) {
+    return res.status(404).json({ error: "Activity not found" });
+  }
+  activities.splice(activityIndex, 1);
+  await saveActivities(activities);
+  res.status(200).json({ message: "Activity deleted" });
 });
 
 app.listen(PORT, () => {
