@@ -8,7 +8,11 @@ const DATA_URL = new URL("../data/activities.json", import.meta.url);
 
 // TODO 1 (Block 1): Configure cors() to allow origin "http://localhost:3000"
 // app.use(cors({ origin: "http://localhost:3000" }));
-
+app.use(
+  cors({
+ origin: "http://localhost:3000"
+  })
+);
 app.use(express.json());
 
 async function loadActivities() {
@@ -40,12 +44,33 @@ app.post("/api/activities", async (req, res) => {
 
 // TODO 2 (Block 1): Implement PUT /api/activities/:id to update status
 app.put("/api/activities/:id", async (req, res) => {
+  const data= await loadActivities();
+  const id=req.params.id;
+  const status=req.params.status;
+  const index= data.findindex((item) =>{
+    return item.id==id;
+  });
+  if(index==-1){
   res.status(501).json({ error: "PUT not implemented yet" });
+  }
+ data[index].status=status;
+ const isdone=readFile(data);
+  res.status(200).json({});
 });
 
 // TODO 3 (Block 1): Implement DELETE /api/activities/:id to remove item
 app.delete("/api/activities/:id", async (req, res) => {
+  const data=await loadActivities();
+  const id=req.params.id;
+  const index= data.findindex((item) =>{
+    return item.id==id;
+  });
+  if(index==-1){
   res.status(501).json({ error: "DELETE not implemented yet" });
+  }
+  const newdata=data.splice(index,1);
+  const isdone=readFile(newdata);
+  res.status(200).json({})
 });
 
 app.listen(PORT, () => {
