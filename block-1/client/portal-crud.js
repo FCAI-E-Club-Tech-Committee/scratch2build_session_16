@@ -8,13 +8,30 @@ export async function loadActivities() {
 }
 
 export async function addActivity(title) {
-  // TODO: Send POST with headers: { "Content-Type": "application/json" } and JSON body
+  const res = await fetch(API_BASE, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title }),
+  });
+  if (!res.ok) throw new Error(`POST failed: ${res.status}`);
+  return res.json();
 }
 
 export async function toggleActivityStatus(id, currentStatus) {
-  // TODO: Send PUT to `${API_BASE}/${id}` with updated status
+  const nextStatus = currentStatus === "completed" ? "open" : "completed";
+  const res = await fetch(`${API_BASE}/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status: nextStatus }),
+  });
+  if (!res.ok) throw new Error(`PUT failed: ${res.status}`);
+  return res.json();
 }
 
 export async function removeActivity(id) {
-  // TODO: Send DELETE to `${API_BASE}/${id}`
+  const res = await fetch(`${API_BASE}/${id}`, {
+    method: "DELETE",
+  });
+  if (!res.ok) throw new Error(`DELETE failed: ${res.status}`);
+  return res.ok;
 }
