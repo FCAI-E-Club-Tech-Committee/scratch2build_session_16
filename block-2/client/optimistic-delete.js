@@ -14,14 +14,19 @@
 export async function deleteOptimistic(id, state, renderFn, showToast) {
   // TODO 1: Snapshot prior state before mutating
   // const snapshot = ...
+  const snapshot = [...state];
 
   // TODO 2: Optimistically remove item from local array and call renderFn(nextState)
+  const nextState = state.filter((item) => item.id !== id);
+  renderFn(nextState);
 
   try {
     // TODO 3: Send DELETE request and verify res.ok
     throw new Error("deleteOptimistic() is not implemented yet.");
   } catch (err) {
     // TODO 4: Rollback UI with renderFn(snapshot) and notify user with showToast(...)
+    renderFn(snapshot);
+    showToast("Failed to delete activity.");
     return state;
   }
 }
